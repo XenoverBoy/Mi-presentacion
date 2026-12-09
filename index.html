@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nuestra Historia</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="media/favicon-16x16.png">
+  <link rel="icon" href="data:,">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -241,10 +240,6 @@
       background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.45) 65%, transparent);
       transition: background 0.3s ease;
       z-index: 20;
-    }
-    header.scrolled {
-      background: rgba(14, 14, 14, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .nav-left {
       display: flex;
@@ -514,14 +509,13 @@
       display: flex;
       gap: 14px;
       overflow-x: auto;
-      overflow-y: visible;
-      padding: 18px 8px 22px;
+      padding: 12px 4px 18px;
       scroll-behavior: smooth;
     }
     .row::-webkit-scrollbar { height: 6px; }
     .row::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
 
-    /* TARJETAS CON HOVER UNIFORME Y ALINEADO */
+    /* TARJETAS CON HOVER EXPAND */
     .card {
       flex: 0 0 245px;
       height: 140px;
@@ -531,47 +525,37 @@
       position: relative;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      transform-origin: center center;
-      will-change: transform;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+      transition: flex-basis 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.25s ease;
     }
     .card:hover {
-      transform: translateY(-4px) scale(1.06);
+      flex-basis: 282px;
+      transform: translateY(-5px) scale(1.06);
       z-index: 6;
       border-color: rgba(255, 255, 255, 0.38);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.88);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.88);
     }
-    .card:active {
-      transform: translateY(-2px) scale(1.02);
-    }
-    .card img,
-    .card video {
+    .card:active { transform: scale(1.02); }
+    .card img, .card video {
       width: 100%;
       height: 100%;
-      display: block;
       object-fit: cover;
       pointer-events: none;
-      transition: filter 0.3s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
-    .card:hover img,
-    .card:hover video {
+    .card:hover img, .card:hover video {
+      transform: scale(1.08);
       filter: brightness(1.06);
     }
     .card-info {
       position: absolute;
-      left: 0;
-      right: 0;
       bottom: 0;
       width: 100%;
-      padding: 16px 12px 10px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
-      pointer-events: none;
+      padding: 14px 12px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.96), transparent);
+      transition: transform 0.28s ease;
     }
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
+    .card:hover .card-info { transform: translateY(-2px); }
+    .card-title { font-size: 0.92rem; font-weight: 700; }
     .badge {
       position: absolute;
       top: 8px;
@@ -581,8 +565,9 @@
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 2px;
-      pointer-events: none;
+      transition: transform 0.25s ease;
     }
+    .card:hover .badge { transform: scale(1.08); }
 
     /* PANEL FLOTANTE DE YOUTUBE DISCRETO Y MINIMIZABLE */
     .yt-dock {
@@ -772,6 +757,7 @@
       .welcome-title { font-size: 1.9rem; }
       .hero { min-height: 82vh; padding-top: 80px; }
       .card { flex: 0 0 205px; height: 120px; }
+      .card:hover { flex-basis: 230px; }
       .yt-dock {
         right: 12px;
         bottom: 12px;
@@ -788,16 +774,16 @@
     <div class="welcome-brand">NOSOTROS</div>
     <h1 class="welcome-title">¿Quién está viendo?</h1>
     <div class="profiles-wrap">
-      <button class="profile-card" id="profile-card" type="button">
+      <div class="profile-card" id="profile-card">
         <img class="profile-avatar" src="media/avatar.jpg" alt="Perfil Mi Amor">
         <span class="profile-name">Mi Amor ❤️</span>
-      </button>
+      </div>
     </div>
     <p class="welcome-hint">Haz clic en tu avatar para iniciar sesión y ver nuestra historia</p>
   </div>
 
   <!-- 2. BARRA SUPERIOR -->
-  <header id="main-header">
+  <header>
     <div class="nav-left">
       <a class="logo" href="#top">NOSOTROS</a>
       <ul class="nav-links">
@@ -891,6 +877,11 @@
         desc: "Hice este rincón solo para nosotros, para tener siempre a la mano mis recuerdos favoritos contigo. Gracias por cada risa y cada día juntos."
       },
       {
+        archivo: "media/VID_20260921_190342.mp4",
+        titulo: "21 DE SEPTIEMBRE",
+        desc: "Un video especial de septiembre que captura una etapa inolvidable de nuestra historia."
+      },
+      {
         archivo: "media/lv_0_20260921201005.mp4",
         titulo: "NOCHE DE SEPTIEMBRE",
         desc: "Una edición especial de septiembre con toda la vibra de ese momento."
@@ -931,6 +922,7 @@
       { tipo: "foto", titulo: "Foto 1", archivo: "media/foto1.jpg", desc: "Uno de nuestros primeros recuerdos juntos." },
       { tipo: "foto", titulo: "Foto 2", archivo: "media/foto2.jpg", desc: "Un momento especial que quise guardar aquí." },
       { tipo: "foto", titulo: "Picsart", archivo: "media/Picsart_26-09-28_16-46-55-191.jpg", desc: "Edición especial de nuestros recuerdos." },
+      { tipo: "video", titulo: "Video 21 Sep", archivo: "media/VID_20260921_190342.mp4", desc: "Video del 21 de septiembre." },
       { tipo: "video", titulo: "Video 3 Dic", archivo: "media/VID-20261203-WA0065.mp4", desc: "Video del 3 de diciembre." },
       { tipo: "foto", titulo: "4 Dic WA0016", archivo: "media/IMG-20261204-WA0016.jpeg", desc: "Recuerdo del 4 de diciembre." }
     ];
@@ -939,6 +931,7 @@
       {
         categoria: "21 y 22 de Septiembre",
         items: [
+          { tipo: "video", titulo: "VID 21 Sep", archivo: "media/VID_20260921_190342.mp4", desc: "Video del 21 de septiembre." },
           { tipo: "video", titulo: "Edit 21 Sep", archivo: "media/lv_0_20260921201005.mp4", desc: "Video editado del 21 de septiembre." },
           { tipo: "video", titulo: "22 Sep (1)", archivo: "media/VID-20260922-WA0004.mp4", desc: "Video del 22 de septiembre." },
           { tipo: "video", titulo: "22 Sep (2)", archivo: "media/VID-20260922-WA0032.mp4", desc: "Segundo video del 22 de septiembre." }
@@ -987,356 +980,637 @@
           { tipo: "foto", titulo: "3 Dic WA0096", archivo: "media/IMG-20261203-WA0096.jpg", desc: "Foto del 3 de diciembre." },
           { tipo: "foto", titulo: "4 Dic (1)", archivo: "media/IMG_20261204_143729.jpg", desc: "Foto del 4 de diciembre." },
           { tipo: "foto", titulo: "4 Dic WA0016", archivo: "media/IMG-20261204-WA0016.jpeg", desc: "Foto del 4 de diciembre." },
-          { tipo: "foto", titulo: "5 Dic WA0023", archivo: "media/IMG-20261205-WA0023.jpg", desc: "Foto del 5 de diciembre." },
-          { tipo: "foto", titulo: "9 Dic (1)", archivo: "media/IMG_20261209_001052.jpg", desc: "Foto del 9 de diciembre." }
+          { tipo: "foto", titulo: "5 Dic WA0023", archivo: "media/IMG-20261205-WA0023.jpg", desc: "Foto del 5 de diciembre." }
         ]
       },
       {
-        categoria: "Snapchat",
+        categoria: "Colección Snapchat",
         items: [
-          { tipo: "video", titulo: "Snapchat Clip", archivo: "media/Snapchat-748492257.mp4", desc: "Recuerdo en video de Snapchat." }
+          { tipo: "video", titulo: "Video Snapchat", archivo: "media/Snapchat-748492257.mp4", desc: "Video de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 1", archivo: "media/Snapchat-162867718.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 2", archivo: "media/Snapchat-553147360.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 3", archivo: "media/Snapchat-664170064.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 4", archivo: "media/Snapchat-739710287.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 5", archivo: "media/Snapchat-992641507.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 6", archivo: "media/Snapchat-1639908556.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 7", archivo: "media/Snapchat-1794961315.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 8", archivo: "media/Snapchat-2013004789.jpg", desc: "Recuerdo de Snapchat." }
         ]
       }
     ];
 
-    let heroActual = videosRandom[0];
-    let ytPlayer = null;
-    let ytReady = false;
-    let musicaActiva = false;
+    const heroSection = document.getElementById('top');
+    const heroVideo = document.getElementById('hero-video');
+    const heroAmbient = document.getElementById('hero-ambient');
+    const heroContent = document.getElementById('hero-content');
+    const heroTitleEl = document.getElementById('hero-title');
+    const heroDescEl = document.getElementById('hero-desc');
+    const particleCanvas = document.getElementById('hero-particles');
+    const particleCtx = particleCanvas ? particleCanvas.getContext('2d') : null;
 
-    const welcomeScreen = document.getElementById("welcome-screen");
-    const profileCard = document.getElementById("profile-card");
-    const btnCambiarPerfil = document.getElementById("btn-cambiar-perfil");
-    const heroVideo = document.getElementById("hero-video");
-    const heroAmbient = document.getElementById("hero-ambient");
-    const heroContent = document.getElementById("hero-content");
-    const heroTitle = document.getElementById("hero-title");
-    const heroDesc = document.getElementById("hero-desc");
+    /* MUESTREO DE COLOR DEL VIDEO / IMAGEN PARA PARTÍCULAS EN FORMA DE CORAZÓN */
+    const sampleCanvas = document.createElement('canvas');
+    sampleCanvas.width = 16;
+    sampleCanvas.height = 16;
+    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
 
-    function renderHeroTitle(texto) {
-      heroTitle.innerHTML = "";
-      [...texto].forEach((ch, idx) => {
-        const span = document.createElement("span");
-        span.className = "hero-char";
-        span.textContent = ch;
-        span.style.animationDelay = `${Math.min(idx * 22, 420)}ms`;
-        heroTitle.appendChild(span);
+    let particleColor = { r: 229, g: 9, b: 20 };
+    let targetParticleColor = { r: 229, g: 9, b: 20 };
+    let particles = [];
+    let crossfadeTimeout = null;
+
+    function trazarCorazon(ctx, x, y, size, rotation = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) * 0.85, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) * 0.85, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.restore();
+    }
+
+    function inicializarParticulas() {
+      if (!particleCanvas || !particleCtx) return;
+      const resize = () => {
+        const rect = heroSection ? heroSection.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+        particleCanvas.width = Math.max(1, Math.floor(rect.width || window.innerWidth));
+        particleCanvas.height = Math.max(1, Math.floor(rect.height || window.innerHeight));
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = window.innerWidth < 768 ? 22 : 38;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * particleCanvas.width,
+        y: Math.random() * particleCanvas.height,
+        size: 7 + Math.random() * 9,
+        vx: -0.22 + Math.random() * 0.44,
+        vy: -0.35 - Math.random() * 0.42,
+        alpha: 0.22 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2,
+        tilt: -0.22 + Math.random() * 0.44
+      }));
+
+      function renderLoop() {
+        if (!particleCanvas || !particleCtx) return;
+        particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+        particleColor.r += (targetParticleColor.r - particleColor.r) * 0.04;
+        particleColor.g += (targetParticleColor.g - particleColor.g) * 0.04;
+        particleColor.b += (targetParticleColor.b - particleColor.b) * 0.04;
+
+        const cr = Math.round(particleColor.r);
+        const cg = Math.round(particleColor.g);
+        const cb = Math.round(particleColor.b);
+
+        for (const p of particles) {
+          p.phase += 0.015;
+          p.x += p.vx + Math.sin(p.phase) * 0.28;
+          p.y += p.vy;
+
+          if (p.y < -20) {
+            p.y = particleCanvas.height + 20;
+            p.x = Math.random() * particleCanvas.width;
+          }
+          if (p.x < -20) p.x = particleCanvas.width + 20;
+          if (p.x > particleCanvas.width + 20) p.x = -20;
+
+          const currentAlpha = p.alpha * (0.75 + 0.25 * Math.sin(p.phase * 1.4));
+          const rot = p.tilt + Math.sin(p.phase * 0.8) * 0.14;
+
+          trazarCorazon(particleCtx, p.x, p.y, p.size, rot);
+          particleCtx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${currentAlpha.toFixed(3)})`;
+          particleCtx.shadowColor = `rgba(${cr}, ${cg}, ${cb}, 0.65)`;
+          particleCtx.shadowBlur = 10;
+          particleCtx.fill();
+        }
+        particleCtx.shadowBlur = 0;
+        requestAnimationFrame(renderLoop);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    function actualizarColorDesdeFuenteMedia(sourceEl) {
+      if (!sampleCtx || !sourceEl) return;
+      try {
+        sampleCtx.drawImage(sourceEl, 0, 0, sampleCanvas.width, sampleCanvas.height);
+        const data = sampleCtx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const brightness = (r + g + b) / 3;
+          if (brightness > 22 && brightness < 245) {
+            rSum += r;
+            gSum += g;
+            bSum += b;
+            count++;
+          }
+        }
+        if (count > 0) {
+          targetParticleColor = {
+            r: Math.min(255, Math.round((rSum / count) * 1.15 + 20)),
+            g: Math.min(255, Math.round((gSum / count) * 1.15 + 20)),
+            b: Math.min(255, Math.round((bSum / count) * 1.15 + 20))
+          };
+        }
+      } catch (e) {
+        // Mantiene el color actual si el navegador restringe el muestreo
+      }
+    }
+
+    function aplicarColorAcentoTemporal(hexOrRgb) {
+      if (!hexOrRgb) return;
+      if (hexOrRgb.startsWith('#')) {
+        const clean = hexOrRgb.replace('#', '');
+        if (clean.length === 6) {
+          targetParticleColor = {
+            r: parseInt(clean.slice(0, 2), 16),
+            g: parseInt(clean.slice(2, 4), 16),
+            b: parseInt(clean.slice(4, 6), 16)
+          };
+        }
+      }
+    }
+
+    /* TÍTULO LETRA POR LETRA */
+    function escribirTituloLetraPorLetra(texto) {
+      if (!heroTitleEl) return;
+      heroTitleEl.innerHTML = '';
+      const chars = Array.from(texto || '');
+      chars.forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'hero-char';
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        span.style.animationDelay = `${Math.min(idx * 28, 700)}ms`;
+        heroTitleEl.appendChild(span);
       });
     }
 
-    function establecerHero(item, animar = true) {
-      heroActual = item;
-      const aplicar = () => {
-        heroVideo.src = item.archivo;
-        heroAmbient.src = item.archivo;
-        heroVideo.load();
-        heroAmbient.load();
-        heroVideo.play().catch(() => {});
-        heroAmbient.play().catch(() => {});
-        renderHeroTitle(item.titulo);
-        heroDesc.textContent = item.desc;
-      };
+    let ytPlayer = null;
+    let ytListo = false;
+    let solicitarReproduccionPendiente = false;
+    let musicaActiva = false;
+    let videoActualHero = videosRandom[0];
 
-      if (!animar) {
-        aplicar();
+    function observarSecciones() {
+      const sections = document.querySelectorAll('.section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(s => s.classList.add('visible'));
         return;
       }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
 
-      heroContent.classList.add("crossfade-hidden");
-      heroVideo.classList.add("crossfade-out");
-      heroAmbient.classList.add("crossfade-out");
+      sections.forEach(sec => observer.observe(sec));
 
       setTimeout(() => {
-        aplicar();
-        heroContent.classList.remove("crossfade-hidden");
-        heroVideo.classList.remove("crossfade-out");
-        heroAmbient.classList.remove("crossfade-out");
-      }, 240);
-    }
-
-    function elegirVideoAleatorio() {
-      const pool = videosRandom.filter(v => v.archivo !== heroActual.archivo);
-      const siguiente = pool[Math.floor(Math.random() * pool.length)] || videosRandom[0];
-      establecerHero(siguiente, true);
-    }
-
-    function crearTarjeta(item) {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.onclick = () => abrirModal(item);
-
-      if (item.tipo === "video") {
-        const vid = document.createElement("video");
-        vid.src = item.archivo;
-        vid.muted = true;
-        vid.loop = true;
-        vid.playsInline = true;
-        vid.preload = "metadata";
-        card.appendChild(vid);
-
-        card.addEventListener("mouseenter", () => vid.play().catch(() => {}));
-        card.addEventListener("mouseleave", () => {
-          vid.pause();
-          vid.currentTime = 0;
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 120) {
+            sec.classList.add('visible');
+          }
         });
-
-        const badge = document.createElement("span");
-        badge.className = "badge";
-        badge.textContent = "VIDEO";
-        card.appendChild(badge);
-      } else {
-        const img = document.createElement("img");
-        img.src = item.archivo;
-        img.alt = item.titulo;
-        img.loading = "lazy";
-        card.appendChild(img);
-      }
-
-      const info = document.createElement("div");
-      info.className = "card-info";
-      const title = document.createElement("div");
-      title.className = "card-title";
-      title.textContent = item.titulo;
-      info.appendChild(title);
-      card.appendChild(info);
-
-      return card;
+      }, 400);
     }
 
-    function renderCatalogo() {
-      const filaDestacada = document.getElementById("fila-destacada");
-      filaDestacada.innerHTML = "";
-      filaDestacadaItems.forEach(item => filaDestacada.appendChild(crearTarjeta(item)));
-
-      const contenedor = document.getElementById("contenedor-filas");
-      contenedor.innerHTML = "";
-
-      catalogo.forEach((sec, index) => {
-        const sectionEl = document.createElement("section");
-        sectionEl.className = "section";
-        sectionEl.id = `sec-${index}`;
-
-        const heading = document.createElement("h2");
-        heading.className = "section-title";
-        heading.textContent = sec.categoria;
-
-        const rowEl = document.createElement("div");
-        rowEl.className = "row";
-        sec.items.forEach(item => rowEl.appendChild(crearTarjeta(item)));
-
-        sectionEl.appendChild(heading);
-        sectionEl.appendChild(rowEl);
-        contenedor.appendChild(sectionEl);
-      });
-
-      const observer = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-
-      document.querySelectorAll(".section").forEach(sec => observer.observe(sec));
+    function esOrigenHttpValido() {
+      return window.location.protocol === 'http:' || window.location.protocol === 'https:';
     }
 
-    function abrirModal(item) {
-      const modal = document.getElementById("visor-modal");
-      const contenido = document.getElementById("modal-contenido");
-      const titulo = document.getElementById("modal-titulo");
-      const desc = document.getElementById("modal-desc");
-
-      contenido.innerHTML = "";
-      if (item.tipo === "video") {
-        const vid = document.createElement("video");
-        vid.src = item.archivo;
-        vid.className = "modal-media";
-        vid.controls = true;
-        vid.autoplay = true;
-        vid.playsInline = true;
-        contenido.appendChild(vid);
-      } else {
-        const img = document.createElement("img");
-        img.src = item.archivo;
-        img.alt = item.titulo;
-        img.className = "modal-media";
-        contenido.appendChild(img);
-      }
-
-      titulo.textContent = item.titulo;
-      desc.textContent = item.desc || "";
-      modal.classList.add("active");
+    function setFallbackVisible(visible, mensaje) {
+      const fb = document.getElementById('yt-fallback');
+      const msgEl = document.getElementById('yt-fallback-msg');
+      if (msgEl && mensaje) msgEl.innerText = mensaje;
+      if (fb) fb.classList.toggle('visible', Boolean(visible));
     }
 
-    function cerrarModal(event, forzar = false) {
-      const modal = document.getElementById("visor-modal");
-      if (forzar || event.target === modal) {
-        modal.classList.remove("active");
-        const vid = modal.querySelector("video");
-        if (vid) vid.pause();
-        document.getElementById("modal-contenido").innerHTML = "";
+    function sincronizarEstadoUI(reproduciendo) {
+      musicaActiva = Boolean(reproduciendo);
+      const iconEl = document.getElementById('music-icon');
+      const textEl = document.getElementById('music-text');
+      const dotEl = document.getElementById('yt-status-dot');
+
+      if (iconEl) iconEl.innerText = musicaActiva ? '🔊' : '🔇';
+      if (textEl) textEl.innerText = musicaActiva ? 'Música: ON' : 'Música: OFF';
+      if (dotEl) dotEl.classList.toggle('playing', musicaActiva);
+      if (musicaActiva) {
+        setFallbackVisible(false);
       }
     }
 
-    function actualizarEstadoMusica(activa) {
-      musicaActiva = activa;
-      const icon = document.getElementById("music-icon");
-      const text = document.getElementById("music-text");
-      const dot = document.getElementById("yt-status-dot");
-      const fallback = document.getElementById("yt-fallback");
-
-      icon.textContent = activa ? "🔊" : "🔇";
-      text.textContent = activa ? "Música: ON" : "Música: OFF";
-      dot.classList.toggle("playing", activa);
-      fallback.classList.toggle("visible", !activa);
-    }
-
-    function toggleMusica() {
-      if (!ytReady || !ytPlayer) {
-        iniciarMusicaManual();
+    function verificarEstadoRealYT() {
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') {
+        sincronizarEstadoUI(false);
         return;
       }
-      if (musicaActiva) {
-        ytPlayer.pauseVideo();
-        actualizarEstadoMusica(false);
-      } else {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(65);
-        ytPlayer.playVideo();
-        actualizarEstadoMusica(true);
+      const state = ytPlayer.getPlayerState();
+      const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : false;
+      const sonando = (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) && !muted;
+      sincronizarEstadoUI(sonando);
+    }
+
+    function construirPlayerVars(autoplayInicial) {
+      const vars = {
+        autoplay: autoplayInicial ? 1 : 0,
+        mute: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 0,
+        playsinline: 1,
+        loop: 1,
+        playlist: YOUTUBE_VIDEO_ID
+      };
+      if (esOrigenHttpValido() && window.location.origin) {
+        vars.origin = window.location.origin;
       }
+      return vars;
+    }
+
+    function crearJugadorSiHaceFalta(autoplayInicial) {
+      if (ytPlayer || !window.YT || !YT.Player) return;
+      try {
+        ytPlayer = new YT.Player('yt-player', {
+          videoId: YOUTUBE_VIDEO_ID,
+          playerVars: construirPlayerVars(autoplayInicial),
+          events: {
+            onReady: () => {
+              ytListo = true;
+              ytPlayer.setVolume(45);
+              if (!esOrigenHttpValido()) {
+                setFallbackVisible(true, 'Abre con servidor HTTP/HTTPS si YouTube muestra Error 153 o toca iniciar.');
+              }
+              if (solicitarReproduccionPendiente) {
+                ejecutarReproduccionConSonido();
+              } else if (autoplayInicial) {
+                ytPlayer.playVideo();
+                verificarEstadoRealYT();
+              } else {
+                verificarEstadoRealYT();
+              }
+            },
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.PLAYING) {
+                const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : true;
+                if (muted) {
+                  sincronizarEstadoUI(false);
+                  setFallbackVisible(true, 'Reproduciendo en silencio. Toca para activar sonido.');
+                } else {
+                  solicitarReproduccionPendiente = false;
+                  sincronizarEstadoUI(true);
+                }
+              } else if (
+                event.data === YT.PlayerState.PAUSED ||
+                event.data === YT.PlayerState.ENDED
+              ) {
+                sincronizarEstadoUI(false);
+              } else if (event.data === YT.PlayerState.BUFFERING) {
+                verificarEstadoRealYT();
+              }
+            },
+            onError: (event) => {
+              solicitarReproduccionPendiente = false;
+              sincronizarEstadoUI(false);
+              const code = event && typeof event.data !== 'undefined' ? event.data : '153';
+              setFallbackVisible(
+                true,
+                'Error ' + code + ' en YouTube (posible restricción de inserción o entorno local). Toca para reintentar.'
+              );
+            }
+          }
+        });
+      } catch (e) {
+        setFallbackVisible(true, 'No se pudo cargar el reproductor de YouTube.');
+      }
+    }
+
+    function ejecutarReproduccionConSonido() {
+      if (!ytListo || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(45);
+        ytPlayer.playVideo();
+      } catch (e) {
+        setFallbackVisible(true, 'El navegador bloqueó el audio. Toca para iniciar.');
+        return;
+      }
+
+      setTimeout(() => {
+        if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
+        const st = ytPlayer.getPlayerState();
+        const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : true;
+        if (st !== YT.PlayerState.PLAYING || muted) {
+          solicitarReproduccionPendiente = false;
+          sincronizarEstadoUI(false);
+          setFallbackVisible(true, 'El navegador bloqueó el audio. Toca para iniciar.');
+        } else {
+          solicitarReproduccionPendiente = false;
+          sincronizarEstadoUI(true);
+        }
+      }, 450);
+    }
+
+    function solicitarReproduccionConSonido() {
+      solicitarReproduccionPendiente = true;
+      crearJugadorSiHaceFalta(true);
+      if (ytListo && ytPlayer) {
+        ejecutarReproduccionConSonido();
+      } else {
+        setFallbackVisible(true, 'El navegador bloqueó el audio automático. Toca para iniciar.');
+      }
+    }
+
+    function pausarMusicaYT() {
+      solicitarReproduccionPendiente = false;
+      if (ytListo && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        ytPlayer.pauseVideo();
+      }
+      sincronizarEstadoUI(false);
     }
 
     function iniciarMusicaManual() {
-      if (ytReady && ytPlayer) {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(65);
-        ytPlayer.playVideo();
-        actualizarEstadoMusica(true);
-      } else {
-        window.open(`https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`, "_blank", "noopener");
+      if (!ytListo) {
+        crearJugadorSiHaceFalta(true);
       }
+      solicitarReproduccionConSonido();
+    }
+
+    function onYouTubeIframeAPIReady() {
+      crearJugadorSiHaceFalta(solicitarReproduccionPendiente);
     }
 
     function toggleMinimizarYT() {
-      const dock = document.getElementById("yt-dock");
-      const btn = document.getElementById("yt-minimize-btn");
-      const minimized = dock.classList.toggle("minimized");
-      btn.textContent = minimized ? "Expandir" : "Minimizar";
+      const dock = document.getElementById('yt-dock');
+      const btn = document.getElementById('yt-minimize-btn');
+      if (!dock || !btn) return;
+      const minimized = dock.classList.toggle('minimized');
+      btn.innerText = minimized ? 'Expandir' : 'Minimizar';
     }
 
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player("yt-player", {
-        videoId: YOUTUBE_VIDEO_ID,
-        playerVars: {
-          autoplay: 0,
-          loop: 1,
-          playlist: YOUTUBE_VIDEO_ID,
-          rel: 0,
-          modestbranding: 1
-        },
-        events: {
-          onReady: () => {
-            ytReady = true;
-          },
-          onStateChange: event => {
-            if (event.data === YT.PlayerState.PLAYING) {
-              actualizarEstadoMusica(true);
-            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-              actualizarEstadoMusica(false);
-            }
+    function reiniciarZoomLento(videoEl) {
+      if (!videoEl) return;
+      videoEl.style.animation = 'none';
+      void videoEl.offsetWidth;
+      videoEl.style.animation = '';
+    }
+
+    function reproducirVideoSeguro(videoEl, archivo, esPrincipal) {
+      if (!videoEl) return;
+      try {
+        videoEl.pause();
+        videoEl.muted = true;
+        videoEl.volume = 0;
+        videoEl.src = archivo;
+        videoEl.load();
+
+        const arrancar = () => {
+          videoEl.muted = true;
+          videoEl.volume = 0;
+          if (esPrincipal) reiniciarZoomLento(videoEl);
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              if (esPrincipal) actualizarColorDesdeFuenteMedia(videoEl);
+            }).catch(() => {});
           }
-        }
-      });
-    };
+        };
 
-    /* PARTÍCULAS SUAVES EN EL HERO */
-    (function initParticles() {
-      const canvas = document.getElementById("hero-particles");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let width = (canvas.width = canvas.offsetWidth);
-      let height = (canvas.height = canvas.offsetHeight);
-
-      window.addEventListener("resize", () => {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-      });
-
-      const particles = Array.from({ length: 22 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 1.5 + Math.random() * 2.5,
-        vy: 0.25 + Math.random() * 0.55,
-        vx: (Math.random() - 0.5) * 0.35,
-        alpha: 0.15 + Math.random() * 0.35
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.y -= p.vy;
-          p.x += p.vx;
-          if (p.y < -10) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
-          ctx.fillStyle = `rgba(229, 9, 20, ${p.alpha})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        requestAnimationFrame(draw);
+        videoEl.addEventListener('loadeddata', arrancar, { once: true });
+        videoEl.addEventListener('error', () => {
+          heroVideo.classList.remove('crossfade-out');
+          heroAmbient.classList.remove('crossfade-out');
+          if (heroContent) heroContent.classList.remove('crossfade-hidden');
+        }, { once: true });
+        arrancar();
+      } catch (e) {
+        heroVideo.classList.remove('crossfade-out');
+        heroAmbient.classList.remove('crossfade-out');
+        if (heroContent) heroContent.classList.remove('crossfade-hidden');
       }
-      draw();
-    })();
+    }
 
-    /* EVENTOS DE INTERFAZ */
-    profileCard.addEventListener("click", () => {
-      welcomeScreen.classList.add("hidden");
-      heroVideo.play().catch(() => {});
-      heroAmbient.play().catch(() => {});
-    });
+    function reanudarVideosHero() {
+      const welcome = document.getElementById('welcome-screen');
+      const modal = document.getElementById('visor-modal');
+      const enPerfil = welcome && !welcome.classList.contains('hidden');
+      const modalAbierto = modal && modal.classList.contains('active');
+      if (enPerfil || modalAbierto) return;
 
-    btnCambiarPerfil.addEventListener("click", () => {
-      welcomeScreen.classList.remove("hidden");
-    });
-
-    document.getElementById("btn-play-hero").addEventListener("click", () => {
-      abrirModal({
-        tipo: "video",
-        titulo: heroActual.titulo,
-        archivo: heroActual.archivo,
-        desc: heroActual.desc
+      [heroAmbient, heroVideo].forEach(videoEl => {
+        if (!videoEl) return;
+        videoEl.muted = true;
+        videoEl.volume = 0;
+        if (!videoEl.src) {
+          videoEl.src = videoActualHero.archivo;
+        }
+        if (videoEl.readyState < 2) {
+          videoEl.load();
+        }
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       });
-    });
+    }
 
-    document.getElementById("btn-info-hero").addEventListener("click", () => {
-      abrirModal({
-        tipo: "video",
-        titulo: heroActual.titulo,
-        archivo: heroActual.archivo,
-        desc: heroActual.desc
+    function elegirVideoAleatorio(inmediato = false) {
+      const opciones = videosRandom.length > 1
+        ? videosRandom.filter(v => v.archivo !== videoActualHero.archivo)
+        : videosRandom;
+      const elegido = opciones[Math.floor(Math.random() * opciones.length)];
+      videoActualHero = elegido;
+
+      if (crossfadeTimeout) clearTimeout(crossfadeTimeout);
+
+      const aplicarContenido = () => {
+        if (heroDescEl) heroDescEl.innerText = elegido.desc;
+        escribirTituloLetraPorLetra(elegido.titulo);
+
+        reproducirVideoSeguro(heroAmbient, elegido.archivo, false);
+        reproducirVideoSeguro(heroVideo, elegido.archivo, true);
+
+        heroVideo.classList.remove('crossfade-out');
+        heroAmbient.classList.remove('crossfade-out');
+        if (heroContent) heroContent.classList.remove('crossfade-hidden');
+      };
+
+      if (inmediato) {
+        aplicarContenido();
+        return;
+      }
+
+      heroVideo.classList.add('crossfade-out');
+      heroAmbient.classList.add('crossfade-out');
+      if (heroContent) heroContent.classList.add('crossfade-hidden');
+
+      crossfadeTimeout = setTimeout(aplicarContenido, 220);
+    }
+
+    function entrarPresentacion() {
+      const welcome = document.getElementById('welcome-screen');
+      if (welcome) welcome.classList.add('hidden');
+
+      elegirVideoAleatorio(true);
+      if (window.YT && YT.Player) {
+        solicitarReproduccionConSonido();
+      }
+    }
+
+    function volverAPerfil() {
+      const welcome = document.getElementById('welcome-screen');
+      if (welcome) welcome.classList.remove('hidden');
+      if (heroVideo) heroVideo.pause();
+      if (heroAmbient) heroAmbient.pause();
+    }
+
+    function toggleMusica() {
+      if (!ytListo || !ytPlayer || typeof ytPlayer.getPlayerState !== 'function') {
+        solicitarReproduccionConSonido();
+        return;
+      }
+      const state = ytPlayer.getPlayerState();
+      const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : false;
+      if (state === YT.PlayerState.PLAYING && !muted) {
+        pausarMusicaYT();
+      } else {
+        solicitarReproduccionConSonido();
+      }
+    }
+
+    function crearTarjeta(item) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.onclick = () => abrirModal(item.tipo, item.archivo, item.titulo, item.desc);
+
+      card.addEventListener('mouseenter', () => {
+        const mediaEl = card.querySelector('img, video');
+        if (mediaEl && mediaEl.tagName === 'IMG' && mediaEl.complete) {
+          actualizarColorDesdeFuenteMedia(mediaEl);
+        } else if (mediaEl && mediaEl.tagName === 'VIDEO' && mediaEl.readyState >= 2) {
+          actualizarColorDesdeFuenteMedia(mediaEl);
+        } else {
+          aplicarColorAcentoTemporal('#E50914');
+        }
       });
+
+      const mediaTag = item.tipo === 'video'
+        ? `<video src="${item.archivo}#t=0.5" preload="metadata" muted playsinline></video><span class="badge">VIDEO</span>`
+        : `<img src="${item.archivo}" alt="${item.titulo}" loading="lazy">`;
+
+      card.innerHTML = `
+        ${mediaTag}
+        <div class="card-info">
+          <div class="card-title">${item.titulo}</div>
+        </div>
+      `;
+      return card;
+    }
+
+    const filaDestacada = document.getElementById('fila-destacada');
+    filaDestacadaItems.forEach(item => filaDestacada.appendChild(crearTarjeta(item)));
+
+    const contenedor = document.getElementById('contenedor-filas');
+    catalogo.forEach((seccion, index) => {
+      const secEl = document.createElement('section');
+      secEl.className = 'section';
+      secEl.id = `sec-${index}`;
+      secEl.innerHTML = `<h2 class="section-title">${seccion.categoria}</h2>`;
+
+      const rowEl = document.createElement('div');
+      rowEl.className = 'row';
+      seccion.items.forEach(item => rowEl.appendChild(crearTarjeta(item)));
+
+      secEl.appendChild(rowEl);
+      contenedor.appendChild(secEl);
     });
 
-    document.getElementById("btn-random-hero").addEventListener("click", elegirVideoAleatorio);
+    observarSecciones();
+    inicializarParticulas();
+    escribirTituloLetraPorLetra(videoActualHero.titulo);
 
-    window.addEventListener("scroll", () => {
-      document.getElementById("main-header").classList.toggle("scrolled", window.scrollY > 30);
+    setInterval(() => {
+      if (heroVideo && !heroVideo.paused && heroVideo.readyState >= 2) {
+        actualizarColorDesdeFuenteMedia(heroVideo);
+      }
+    }, 1800);
+
+    document.getElementById('profile-card').addEventListener('click', (e) => {
+      e.preventDefault();
+      entrarPresentacion();
     });
 
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") cerrarModal(e, true);
+    document.getElementById('btn-cambiar-perfil').addEventListener('click', volverAPerfil);
+
+    document.getElementById('btn-play-hero').addEventListener('click', () => {
+      abrirModal('video', videoActualHero.archivo, videoActualHero.titulo, videoActualHero.desc);
     });
 
-    /* INICIALIZACIÓN */
-    establecerHero(videosRandom[0], false);
-    renderCatalogo();
+    document.getElementById('btn-info-hero').addEventListener('click', () => {
+      abrirModal('info', videoActualHero.archivo, videoActualHero.titulo, videoActualHero.desc);
+    });
+
+    document.getElementById('btn-random-hero').addEventListener('click', () => elegirVideoAleatorio(false));
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        reanudarVideosHero();
+        verificarEstadoRealYT();
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      reanudarVideosHero();
+      verificarEstadoRealYT();
+    });
+
+    function abrirModal(tipo, archivo, titulo, desc) {
+      const modal = document.getElementById('visor-modal');
+      const contenido = document.getElementById('modal-contenido');
+      document.getElementById('modal-titulo').innerText = titulo;
+      document.getElementById('modal-desc').innerText = desc;
+
+      if (tipo === 'video') {
+        contenido.innerHTML = `<video class="modal-media" src="${archivo}" controls autoplay muted playsinline></video>`;
+        const modalVid = contenido.querySelector('video');
+        if (modalVid) {
+          modalVid.muted = true;
+          modalVid.volume = 0;
+        }
+      } else if (tipo === 'info') {
+        contenido.innerHTML = `<video class="modal-media" src="${archivo}" autoplay muted loop playsinline></video>`;
+        const modalVid = contenido.querySelector('video');
+        if (modalVid) {
+          modalVid.muted = true;
+          modalVid.volume = 0;
+        }
+      } else {
+        contenido.innerHTML = `<img class="modal-media" src="${archivo}" alt="${titulo}">`;
+      }
+      modal.classList.add('active');
+    }
+
+    function cerrarModal(e, forzar = false) {
+      if (forzar || (e && e.target && e.target.id === 'visor-modal')) {
+        const modal = document.getElementById('visor-modal');
+        modal.classList.remove('active');
+        document.getElementById('modal-contenido').innerHTML = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') cerrarModal(null, true);
+    });
   </script>
 </body>
 </html>
