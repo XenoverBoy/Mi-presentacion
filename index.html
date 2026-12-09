@@ -14,6 +14,7 @@
       var isTV = /Smart[- ]?TV|HbbTV|NetCast|Web0S|webOS|GoogleTV|Android TV|AppleTV|BRAVIA|Viera|Aquos|Roku|CrKey|AFT[A-Z0-9]+|Tizen.*TV|TV.*Tizen/i.test(ua);
       var isIPad = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
       var isMobile = /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(ua) || isIPad;
+
       document.documentElement.classList.add(
         "device-" + (isTV ? "tv" : isMobile ? "mobile" : "desktop")
       );
@@ -77,6 +78,7 @@
     }
 
     /* PANTALLA DE PERFIL */
+
     .welcome-screen {
       position: fixed;
       inset: 0;
@@ -90,7 +92,7 @@
       padding: 24px;
       overflow: hidden;
       isolation: isolate;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+      transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), visibility 0.45s ease;
     }
 
     .welcome-screen::before {
@@ -229,6 +231,7 @@
     }
 
     /* BARRA SUPERIOR */
+
     header {
       position: fixed;
       top: 0;
@@ -336,6 +339,7 @@
     .profile-switch-btn:hover .header-avatar { border-color: #fff; }
 
     /* BANNER PRINCIPAL */
+
     .hero {
       --hero-zoom: 1.85;
       --hero-x: 0%;
@@ -424,7 +428,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.3rem, 4.8vw, 3.85rem);
+      font-size: clamp(2.3rem,4.8vw,3.85rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -488,6 +492,7 @@
     }
 
     /* CARRUSELES */
+
     .section {
       padding: 8px 4% 28px;
       opacity: 0;
@@ -500,16 +505,22 @@
 
     .row {
       display: flex;
+      align-items: center;
       gap: 14px;
       overflow-x: auto;
-      padding: 12px 4px 18px;
+      padding: 18px 16px 24px;
       scroll-behavior: smooth;
     }
 
     .row::-webkit-scrollbar { height: 6px; }
     .row::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
 
-    /* TARJETAS: SE CONSERVA EL EFECTO DE EXPANSIÓN */
+    /*
+      HOVER CORREGIDO:
+      Solo se amplía el contenedor completo.
+      No cambia el ancho de la fila ni desplaza las tarjetas vecinas.
+      Imagen, video, viñeta y texto se amplían juntos.
+    */
     .card {
       flex: 0 0 245px;
       height: 140px;
@@ -519,12 +530,16 @@
       position: relative;
       cursor: pointer;
       border: 1px solid rgba(255,255,255,0.08);
-      transition: flex-basis 0.34s cubic-bezier(0.22,1,0.36,1), transform 0.34s cubic-bezier(0.22,1,0.36,1), box-shadow 0.34s ease, border-color 0.25s ease;
+      isolation: isolate;
+      transform-origin: center center;
+      transition:
+        transform 0.34s cubic-bezier(0.22,1,0.36,1),
+        box-shadow 0.34s ease,
+        border-color 0.25s ease;
     }
 
     .card:hover {
-      flex-basis: 282px;
-      transform: translateY(-5px) scale(1.06);
+      transform: scale(1.06);
       z-index: 6;
       border-color: rgba(255,255,255,0.38);
       box-shadow: 0 16px 32px rgba(0,0,0,0.88);
@@ -534,44 +549,40 @@
 
     .card img,
     .card video {
+      position: absolute;
+      inset: 0;
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), filter 0.35s ease;
+      transition: filter 0.35s ease;
     }
 
     .card:hover img,
     .card:hover video {
-      transform: scale(1.08);
       filter: brightness(1.06);
     }
 
-    /* La viñeta pertenece a toda la tarjeta y crece con ella. */
     .card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(0,0,0,0.96),
-        transparent 55%
-      );
+      background: linear-gradient(to top, rgba(0,0,0,0.96), transparent 55%);
       pointer-events: none;
       z-index: 1;
     }
 
     .card-info {
       position: absolute;
+      left: 0;
       bottom: 0;
       width: 100%;
       padding: 14px 12px 10px;
       background: none;
       z-index: 2;
-      transition: transform 0.28s ease;
     }
 
-    .card:hover .card-info { transform: translateY(-2px); }
     .card-title { font-size: 0.92rem; font-weight: 700; }
 
     .badge {
@@ -584,12 +595,10 @@
       padding: 2px 6px;
       border-radius: 2px;
       z-index: 3;
-      transition: transform 0.25s ease;
     }
 
-    .card:hover .badge { transform: scale(1.08); }
-
     /* REPRODUCTOR DE MÚSICA */
+
     .yt-dock {
       position: fixed;
       right: 18px;
@@ -715,6 +724,7 @@
     .yt-fallback-btn:hover { transform: scale(1.04); opacity: 0.92; }
 
     /* VISOR MODAL */
+
     .modal {
       display: none;
       position: fixed;
@@ -774,17 +784,16 @@
       .hero-char { opacity: 1; }
     }
 
-    /* REGLAS ORIGINALES */
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .welcome-title { font-size: 1.9rem; }
       .hero { min-height: 82vh; padding-top: 80px; }
       .card { flex: 0 0 205px; height: 120px; }
-      .card:hover { flex-basis: 230px; }
       .yt-dock { right: 12px; bottom: 12px; width: 248px; }
     }
 
-    /* SOLO TELÉFONOS Y TABLETAS */
+    /* ADAPTACIÓN EXCLUSIVA PARA TELÉFONOS Y TABLETAS */
+
     html.device-mobile header {
       position: sticky;
       display: grid;
@@ -935,8 +944,10 @@
       }
 
       html.device-mobile .row { gap: 12px; }
+
       html.device-mobile .section-title,
       html.device-mobile .shelf-label { font-size: 1.05rem; }
+
       html.device-mobile .welcome-screen { padding: 20px; overflow-y: auto; }
       html.device-mobile .welcome-title { font-size: 1.8rem; margin-bottom: 24px; }
       html.device-mobile .profile-avatar { width: 120px; height: 120px; }
@@ -974,7 +985,8 @@
       html.device-mobile .modal-media { max-height: 48vh; }
     }
 
-    /* SOLO TELEVISORES RECONOCIDOS */
+    /* ADAPTACIÓN EXCLUSIVA PARA TELEVISORES RECONOCIDOS */
+
     html.device-tv { font-size: clamp(18px,1.1vw,32px); }
     html.device-tv header { padding: 24px 5%; gap: 24px; }
     html.device-tv .nav-left { gap: 24px; min-width: 0; }
@@ -1329,6 +1341,7 @@
         if (!particleCanvas || !particleCtx) return;
 
         particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
         particleColor.r += (targetParticleColor.r - particleColor.r) * 0.04;
         particleColor.g += (targetParticleColor.g - particleColor.g) * 0.04;
         particleColor.b += (targetParticleColor.b - particleColor.b) * 0.04;
@@ -1372,7 +1385,11 @@
 
       try {
         sampleCtx.drawImage(sourceEl, 0, 0, sampleCanvas.width, sampleCanvas.height);
-        const data = sampleCtx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+
+        const data = sampleCtx.getImageData(
+          0, 0, sampleCanvas.width, sampleCanvas.height
+        ).data;
+
         let rSum = 0, gSum = 0, bSum = 0, count = 0;
 
         for (let i = 0; i < data.length; i += 4) {
@@ -1465,12 +1482,14 @@
     }
 
     function esOrigenHttpValido() {
-      return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      return window.location.protocol === 'http:' ||
+             window.location.protocol === 'https:';
     }
 
     function setFallbackVisible(visible, mensaje) {
       const fb = document.getElementById('yt-fallback');
       const msgEl = document.getElementById('yt-fallback-msg');
+
       if (msgEl && mensaje) msgEl.innerText = mensaje;
       if (fb) fb.classList.toggle('visible', Boolean(visible));
     }
@@ -1495,7 +1514,10 @@
       }
 
       const state = ytPlayer.getPlayerState();
-      const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : false;
+      const muted = typeof ytPlayer.isMuted === 'function'
+        ? ytPlayer.isMuted()
+        : false;
+
       const sonando = (
         state === YT.PlayerState.PLAYING ||
         state === YT.PlayerState.BUFFERING
@@ -1530,6 +1552,7 @@
         ytPlayer = new YT.Player('yt-player', {
           videoId: YOUTUBE_VIDEO_ID,
           playerVars: construirPlayerVars(autoplayInicial),
+
           events: {
             onReady: () => {
               ytListo = true;
@@ -1560,7 +1583,10 @@
 
                 if (muted) {
                   sincronizarEstadoUI(false);
-                  setFallbackVisible(true, 'Reproduciendo en silencio. Toca para activar sonido.');
+                  setFallbackVisible(
+                    true,
+                    'Reproduciendo en silencio. Toca para activar sonido.'
+                  );
                 } else {
                   solicitarReproduccionPendiente = false;
                   sincronizarEstadoUI(true);
@@ -1611,7 +1637,9 @@
         if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
 
         const st = ytPlayer.getPlayerState();
-        const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : true;
+        const muted = typeof ytPlayer.isMuted === 'function'
+          ? ytPlayer.isMuted()
+          : true;
 
         if (st !== YT.PlayerState.PLAYING || muted) {
           solicitarReproduccionPendiente = false;
@@ -1631,7 +1659,10 @@
       if (ytListo && ytPlayer) {
         ejecutarReproduccionConSonido();
       } else {
-        setFallbackVisible(true, 'El navegador bloqueó el audio automático. Toca para iniciar.');
+        setFallbackVisible(
+          true,
+          'El navegador bloqueó el audio automático. Toca para iniciar.'
+        );
       }
     }
 
@@ -1687,6 +1718,7 @@
           if (esPrincipal) reiniciarZoomLento(videoEl);
 
           const playPromise = videoEl.play();
+
           if (playPromise && typeof playPromise.then === 'function') {
             playPromise.then(() => {
               if (esPrincipal) actualizarColorDesdeFuenteMedia(videoEl);
@@ -1708,28 +1740,6 @@
         heroAmbient.classList.remove('crossfade-out');
         if (heroContent) heroContent.classList.remove('crossfade-hidden');
       }
-    }
-
-    function reanudarVideosHero() {
-      const welcome = document.getElementById('welcome-screen');
-      const modal = document.getElementById('visor-modal');
-      const enPerfil = welcome && !welcome.classList.contains('hidden');
-      const modalAbierto = modal && modal.classList.contains('active');
-
-      if (enPerfil || modalAbierto) return;
-
-      [heroAmbient, heroVideo].forEach(videoEl => {
-        if (!videoEl) return;
-
-        videoEl.muted = true;
-        videoEl.volume = 0;
-
-        if (!videoEl.src) videoEl.src = videoActualHero.archivo;
-        if (videoEl.readyState < 2) videoEl.load();
-
-        const p = videoEl.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      });
     }
 
     function elegirVideoAleatorio(inmediato = false) {
@@ -1791,7 +1801,9 @@
       }
 
       const state = ytPlayer.getPlayerState();
-      const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : false;
+      const muted = typeof ytPlayer.isMuted === 'function'
+        ? ytPlayer.isMuted()
+        : false;
 
       if (state === YT.PlayerState.PLAYING && !muted) {
         pausarMusicaYT();
@@ -1800,7 +1812,8 @@
       }
     }
 
-    /* TARJETAS CON VISTA PREVIA DE VIDEO AL PASAR EL CURSOR */
+    /* VISTA PREVIA DE VIDEO AL PASAR EL CURSOR */
+
     function crearTarjeta(item) {
       const card = document.createElement('div');
       card.className = 'card';
@@ -1965,18 +1978,6 @@
       () => elegirVideoAleatorio(false)
     );
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        reanudarVideosHero();
-        verificarEstadoRealYT();
-      }
-    });
-
-    window.addEventListener('focus', () => {
-      reanudarVideosHero();
-      verificarEstadoRealYT();
-    });
-
     function abrirModal(tipo, archivo, titulo, desc) {
       const modal = document.getElementById('visor-modal');
       const contenido = document.getElementById('modal-contenido');
@@ -2020,12 +2021,181 @@
         const modal = document.getElementById('visor-modal');
         modal.classList.remove('active');
         document.getElementById('modal-contenido').innerHTML = '';
+
+        if (typeof window.reanudarVideosHero === 'function') {
+          window.reanudarVideosHero();
+        }
       }
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') cerrarModal(null, true);
     });
+  </script>
+
+  <!-- RECUPERACIÓN DE VIDEOS AL VOLVER A LA PÁGINA -->
+  <script>
+    (function () {
+      const pendientes = new WeakMap();
+      const suspendidos = new Set();
+      let regreso = null;
+
+      function recuperar(video) {
+        if (!video || !video.isConnected || document.hidden) return;
+        if (video.ended && !video.loop) return;
+        if (pendientes.has(video)) return;
+
+        const fuente = video.src;
+        const inicio = video.currentTime;
+        let temporizador;
+        let restaurar = null;
+
+        function limpiar() {
+          clearTimeout(temporizador);
+
+          if (restaurar) {
+            video.removeEventListener('loadedmetadata', restaurar);
+          }
+
+          pendientes.delete(video);
+        }
+
+        function vigente() {
+          return (
+            video.isConnected &&
+            !document.hidden &&
+            video.src === fuente
+          );
+        }
+
+        pendientes.set(video, limpiar);
+
+        // Primero continúa sin recargar ni cambiar la posición.
+        const reproduccion = video.play();
+
+        if (reproduccion && reproduccion.catch) {
+          reproduccion.catch(limpiar);
+        }
+
+        temporizador = setTimeout(() => {
+          if (
+            !vigente() ||
+            video.paused ||
+            video.ended ||
+            video.seeking
+          ) {
+            limpiar();
+            return;
+          }
+
+          // Si avanzó, está funcionando.
+          // Si falta buffer, deja que continúe la descarga.
+          if (
+            Math.abs(video.currentTime - inicio) > 0.05 ||
+            video.readyState < 2
+          ) {
+            limpiar();
+            return;
+          }
+
+          // Recupera el mismo archivo si tiene datos pero no avanza.
+          const posicion = video.currentTime;
+          video.pause();
+
+          restaurar = () => {
+            if (!vigente()) {
+              limpiar();
+              return;
+            }
+
+            try {
+              video.currentTime = Number.isFinite(video.duration)
+                ? Math.min(posicion, Math.max(0, video.duration - 0.05))
+                : posicion;
+            } catch (e) {}
+
+            limpiar();
+
+            const intento = video.play();
+
+            if (intento && intento.catch) {
+              intento.catch(() => {});
+            }
+          };
+
+          video.addEventListener(
+            'loadedmetadata',
+            restaurar,
+            { once: true }
+          );
+
+          video.load();
+        }, 3000);
+      }
+
+      function suspender() {
+        clearTimeout(regreso);
+
+        document.querySelectorAll('video').forEach(video => {
+          if (!video.paused || pendientes.has(video)) {
+            suspendidos.add(video);
+          }
+
+          const cancelar = pendientes.get(video);
+          if (cancelar) cancelar();
+
+          video.pause();
+        });
+      }
+
+      function reanudar() {
+        clearTimeout(regreso);
+
+        regreso = setTimeout(() => {
+          if (document.hidden) return;
+
+          verificarEstadoRealYT();
+
+          const perfil = document.getElementById('welcome-screen');
+          const modal = document.getElementById('visor-modal');
+
+          if (perfil && !perfil.classList.contains('hidden')) {
+            return;
+          }
+
+          if (modal && modal.classList.contains('active')) {
+            const video = modal.querySelector('video');
+
+            // Respeta una pausa manual anterior.
+            if (
+              video &&
+              (suspendidos.has(video) || !video.paused)
+            ) {
+              recuperar(video);
+            }
+          } else {
+            recuperar(document.getElementById('hero-video'));
+            recuperar(document.getElementById('hero-ambient'));
+          }
+
+          suspendidos.clear();
+        }, 120);
+      }
+
+      window.reanudarVideosHero = reanudar;
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          suspender();
+        } else {
+          reanudar();
+        }
+      });
+
+      window.addEventListener('pagehide', suspender);
+      window.addEventListener('pageshow', reanudar);
+      window.addEventListener('focus', reanudar);
+    })();
   </script>
 </body>
 </html>
