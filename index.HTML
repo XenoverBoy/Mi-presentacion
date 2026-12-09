@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Historia</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ANIMACIONES KEYFRAMES */
+    @keyframes fadeUpSmooth {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes redBeamsSoft {
+      0% {
+        transform: translate(-4%, -3%) scale(1) rotate(-3deg);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translate(4%, 3%) scale(1.1) rotate(4deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-4%, -3%) scale(1) rotate(-3deg);
+        opacity: 0.55;
+      }
+    }
+
+    @keyframes redBeamsDrift {
+      0% {
+        transform: translate(3%, -2%) scale(1.04) rotate(5deg);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(-3%, 4%) scale(1.12) rotate(-5deg);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate(3%, -2%) scale(1.04) rotate(5deg);
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes slowKenBurns {
+      0% {
+        transform: translate(var(--hero-x), var(--hero-y)) scale(var(--hero-zoom));
+      }
+      100% {
+        transform: translate(var(--hero-x), var(--hero-y)) scale(calc(var(--hero-zoom) * 1.14));
+      }
+    }
+
+    @keyframes charReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PANTALLA DE INICIO DE SESIÓN / PERFIL ("¿Quién está viendo?") - NEGRO + GLASS BLUR + HACES ROJOS LEVES */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #050505;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+      isolation: isolate;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+    .welcome-screen::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(ellipse 36% 24% at 28% 34%, rgba(229, 9, 20, 0.26) 0%, rgba(229, 9, 20, 0) 72%),
+        radial-gradient(ellipse 34% 22% at 72% 64%, rgba(255, 24, 42, 0.24) 0%, rgba(229, 9, 20, 0) 74%),
+        conic-gradient(
+          from 210deg at 50% 50%,
+          rgba(229, 9, 20, 0) 0deg,
+          rgba(229, 9, 20, 0.22) 22deg,
+          rgba(229, 9, 20, 0) 58deg,
+          rgba(255, 20, 38, 0.18) 145deg,
+          rgba(229, 9, 20, 0) 190deg,
+          rgba(229, 9, 20, 0.22) 275deg,
+          rgba(229, 9, 20, 0) 360deg
+        );
+      filter: blur(46px);
+      animation: redBeamsSoft 11s ease-in-out infinite;
+      z-index: -3;
+      pointer-events: none;
+    }
+    .welcome-screen::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        linear-gradient(125deg, rgba(229, 9, 20, 0.16) 0%, rgba(229, 9, 20, 0) 32%, rgba(229, 9, 20, 0) 68%, rgba(255, 24, 42, 0.18) 100%),
+        radial-gradient(circle at 50% 50%, rgba(10, 10, 10, 0.25) 0%, rgba(3, 3, 3, 0.88) 100%);
+      backdrop-filter: blur(22px) saturate(1.2);
+      -webkit-backdrop-filter: blur(22px) saturate(1.2);
+      filter: blur(28px);
+      animation: redBeamsDrift 14s ease-in-out infinite;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .welcome-glass-layer {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 6, 6, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .welcome-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-brand {
+      color: #E50914;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      animation: fadeUpSmooth 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .welcome-title {
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: 500;
+      margin-bottom: 35px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+      animation: fadeUpSmooth 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .profiles-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      animation: fadeUpSmooth 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .profile-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .profile-card:hover {
+      transform: translateY(-6px) scale(1.05);
+    }
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background-color: #111111;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+      transition: border-color 0.3s ease, box-shadow 0.35s ease, filter 0.3s ease;
+    }
+    .profile-card:hover .profile-avatar {
+      border-color: rgba(255, 42, 56, 0.9);
+      box-shadow:
+        0 0 24px rgba(229, 9, 20, 0.75),
+        0 0 54px rgba(229, 9, 20, 0.45),
+        0 14px 30px rgba(0, 0, 0, 0.9);
+      filter: brightness(1.06);
+    }
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #b8b8b8;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+    .profile-card:hover .profile-name {
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(229, 9, 20, 0.65);
+    }
+    .welcome-hint {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: #8c8c8c;
+      animation: fadeUpSmooth 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* BARRA SUPERIOR ESTILO NETFLIX */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.45) 65%, transparent);
+      transition: background 0.3s ease;
+      z-index: 20;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .logo {
+      color: #E50914;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .logo:hover {
+      transform: scale(1.03);
+      filter: brightness(1.12);
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: #e5e5e5;
+    }
+    .nav-links a {
+      color: #e5e5e5;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #E50914;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .music-btn {
+      background: rgba(20, 20, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+    }
+    .music-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #fff;
+      transform: translateY(-1px);
+    }
+    .music-btn:active { transform: scale(0.97); }
+    .profile-switch-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e5e5e5;
+      font-size: 0.85rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .profile-switch-btn:hover { color: #ffffff; transform: translateY(-1px); }
+    .header-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.45);
+      transition: border-color 0.2s ease;
+    }
+    .profile-switch-btn:hover .header-avatar { border-color: #ffffff; }
+
+    /* BANNER PRINCIPAL (HERO) CINEMATOGRÁFICO DINÁMICO */
+    .hero {
+      --hero-zoom: 1.85;
+      --hero-x: 0%;
+      --hero-y: -4%;
+      position: relative;
+      isolation: isolate;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 95px 4% 0;
+      overflow: hidden;
+      background-color: #090909;
+    }
+    .hero-ambient {
+      position: absolute;
+      inset: -36px;
+      width: calc(100% + 72px);
+      height: calc(100% + 72px);
+      object-fit: cover;
+      filter: blur(34px) saturate(1.5) brightness(0.76);
+      transform: scale(1.22);
+      z-index: -4;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      transform: translate(var(--hero-x), var(--hero-y)) scale(var(--hero-zoom));
+      transform-origin: center 35%;
+      animation: slowKenBurns 22s ease-in-out infinite alternate;
+      z-index: -3;
+      pointer-events: none;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-bg.crossfade-out,
+    .hero-ambient.crossfade-out {
+      opacity: 0.15;
+    }
+
+    /* CAPA DE PARTÍCULAS DE CORAZÓN AMBIENTALES DINÁMICAS */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* OSCURECIMIENTO PROGRESIVO EN LOS BORDES (VIÑETA + DEGRADADOS) */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 55% 42%, rgba(0, 0, 0, 0) 34%, rgba(8, 8, 8, 0.52) 72%, rgba(5, 5, 5, 0.92) 100%),
+        linear-gradient(to right, rgba(12,12,12,0.88) 0%, rgba(12,12,12,0.34) 45%, rgba(12,12,12,0.58) 100%),
+        linear-gradient(to top, #141414 4%, rgba(20,20,20,0.05) 48%, rgba(0,0,0,0.72) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 580px;
+      margin-bottom: 26px;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-content.crossfade-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .hero-series-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #E50914;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: clamp(2.3rem, 4.8vw, 3.85rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.04;
+      margin-bottom: 16px;
+      min-height: 2.08em;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .hero-char {
+      display: inline-block;
+      opacity: 0;
+      animation: charReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      white-space: pre;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: #f0f0f0;
+      line-height: 1.48;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      padding: 10px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+    }
+    .btn:hover { opacity: 0.94; transform: translateY(-2px) scale(1.02); }
+    .btn:active { transform: scale(0.97); }
+    .btn-play {
+      background: #ffffff;
+      color: #000000;
+    }
+    .btn-info {
+      background: rgba(109, 109, 110, 0.72);
+      color: #ffffff;
+    }
+    .btn-random {
+      background: rgba(20, 20, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    /* FILA DESTACADA ASOMÁNDOSE EN EL BORDE DEL HERO */
+    .hero-shelf {
+      position: relative;
+      z-index: 4;
+      padding-bottom: 18px;
+    }
+    .shelf-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    }
+
+    /* CARRUSELES */
+    .section {
+      padding: 8px 4% 28px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-title { font-size: 1.2rem; margin-bottom: 8px; font-weight: 600; }
+    .row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 18px 8px 22px;
+      scroll-behavior: smooth;
+    }
+    .row::-webkit-scrollbar { height: 6px; }
+    .row::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    /* TARJETAS CON HOVER UNIFORME Y ALINEADO */
+    .card {
+      flex: 0 0 245px;
+      height: 140px;
+      background: #222;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px) scale(1.06);
+      z-index: 6;
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.88);
+    }
+    .card:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .card img,
+    .card video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+      transition: filter 0.3s ease;
+    }
+    .card:hover img,
+    .card:hover video {
+      filter: brightness(1.06);
+    }
+    .card-info {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 16px 12px 10px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+      pointer-events: none;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #E50914;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    /* PANEL FLOTANTE DE YOUTUBE DISCRETO Y MINIMIZABLE */
+    .yt-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 292px;
+      background: rgba(20, 20, 20, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      z-index: 80;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      animation: fadeUpSmooth 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease;
+    }
+    .yt-dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: #e5e5e5;
+      gap: 8px;
+    }
+    .yt-dock-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .yt-dock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #777;
+      flex-shrink: 0;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .yt-dock-dot.playing {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+    }
+    .yt-minimize-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .yt-minimize-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.03);
+    }
+    .yt-dock-body {
+      padding: 8px;
+    }
+    .yt-dock.minimized .yt-dock-body {
+      display: none;
+    }
+    .yt-dock.minimized {
+      width: auto;
+    }
+    .yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #000;
+    }
+    .yt-frame-wrap iframe,
+    .yt-frame-wrap > div {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .yt-fallback {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      background: rgba(229, 9, 20, 0.18);
+      border: 1px solid rgba(229, 9, 20, 0.5);
+      font-size: 0.76rem;
+      color: #ffd6d6;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      line-height: 1.35;
+    }
+    .yt-fallback.visible {
+      display: flex;
+      animation: fadeUpSmooth 0.3s ease both;
+    }
+    .yt-fallback-btn {
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .yt-fallback-btn:hover { transform: scale(1.04); opacity: 0.92; }
+
+    /* VISOR MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.94);
+      z-index: 150;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    .modal.active #modal-contenido,
+    .modal.active .modal-caption {
+      animation: modalPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .modal-close:hover {
+      color: #E50914;
+      transform: scale(1.12);
+    }
+    .modal-media {
+      max-width: 90vw;
+      max-height: 72vh;
+      border-radius: 6px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.9);
+    }
+    .modal-caption {
+      margin-top: 16px;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .section {
+        opacity: 1;
+        transform: none;
+      }
+      .hero-char {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .welcome-title { font-size: 1.9rem; }
+      .hero { min-height: 82vh; padding-top: 80px; }
+      .card { flex: 0 0 205px; height: 120px; }
+      .yt-dock {
+        right: 12px;
+        bottom: 12px;
+        width: 248px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. PANTALLA DE INICIO DE SESIÓN / PERFIL -->
+  <div class="welcome-screen" id="welcome-screen">
+    <div class="welcome-glass-layer" aria-hidden="true"></div>
+    <div class="welcome-brand">NOSOTROS</div>
+    <h1 class="welcome-title">¿Quién está viendo?</h1>
+    <div class="profiles-wrap">
+      <div class="profile-card" id="profile-card">
+        <img class="profile-avatar" src="media/avatar.jpg" alt="Perfil Mi Amor">
+        <span class="profile-name">Mi Amor ❤️</span>
+      </div>
+    </div>
+    <p class="welcome-hint">Haz clic en tu avatar para iniciar sesión y ver nuestra historia</p>
+  </div>
+
+  <!-- 2. BARRA SUPERIOR -->
+  <header>
+    <div class="nav-left">
+      <a class="logo" href="#top">NOSOTROS</a>
+      <ul class="nav-links">
+        <li><a href="#top">Inicio</a></li>
+        <li><a href="#sec-0">Septiembre</a></li>
+        <li><a href="#sec-2">Octubre y Nov</a></li>
+        <li><a href="#sec-4">Diciembre</a></li>
+        <li><a href="#sec-5">Snapchat</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button class="music-btn" id="music-toggle" type="button" onclick="toggleMusica()">
+        <span id="music-icon">🔇</span> <span id="music-text">Música: OFF</span>
+      </button>
+      <button class="profile-switch-btn" id="btn-cambiar-perfil" type="button" title="Volver a pantalla de perfil">
+        <img class="header-avatar" src="media/avatar.jpg" alt="Mi Amor">
+        <span>Mi Amor</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3. BANNER PRINCIPAL CINEMATOGRÁFICO -->
+  <section class="hero" id="top">
+    <video id="hero-ambient" class="hero-ambient" autoplay muted loop playsinline></video>
+    <video id="hero-video" class="hero-bg" autoplay muted loop playsinline></video>
+    <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content" id="hero-content">
+      <div class="hero-series-tag">NOSOTROS • ORIGINAL</div>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-desc" id="hero-desc">
+        Cuando un recuerdo aparece en pantalla, todo cobra sentido. Cada risa, cada salida y cada momento juntos quedan guardados en este rincón especial.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-play" id="btn-play-hero" type="button">▶ Play</button>
+        <button class="btn btn-info" id="btn-info-hero" type="button">ⓘ More Info</button>
+        <button class="btn btn-random" id="btn-random-hero" type="button">🎲 Otro video</button>
+      </div>
+    </div>
+
+    <div class="hero-shelf">
+      <div class="shelf-label">Solo en Nosotros</div>
+      <div class="row" id="fila-destacada"></div>
+    </div>
+  </section>
+
+  <!-- 4. DEMÁS CARRUSELES -->
+  <main id="contenedor-filas"></main>
+
+  <!-- 5. REPRODUCTOR FLOTANTE DISCRETO DE YOUTUBE -->
+  <aside class="yt-dock" id="yt-dock" aria-label="Reproductor de música de YouTube">
+    <div class="yt-dock-header">
+      <div class="yt-dock-title">
+        <span class="yt-dock-dot" id="yt-status-dot"></span>
+        <span>YouTube • Música</span>
+      </div>
+      <button class="yt-minimize-btn" id="yt-minimize-btn" type="button" onclick="toggleMinimizarYT()" title="Minimizar o expandir panel">
+        Minimizar
+      </button>
+    </div>
+    <div class="yt-dock-body">
+      <div class="yt-frame-wrap">
+        <div id="yt-player"></div>
+      </div>
+      <div class="yt-fallback visible" id="yt-fallback">
+        <span id="yt-fallback-msg">Toca para activar o iniciar la canción.</span>
+        <button class="yt-fallback-btn" id="yt-manual-btn" type="button" onclick="iniciarMusicaManual()">Iniciar canción</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 6. MODAL PANTALLA COMPLETA -->
+  <div class="modal" id="visor-modal" onclick="cerrarModal(event)">
+    <button class="modal-close" type="button" onclick="cerrarModal(event, true)">✕</button>
+    <div id="modal-contenido"></div>
+    <div class="modal-caption">
+      <h2 id="modal-titulo"></h2>
+      <p id="modal-desc" style="color: #ccc; margin-top: 8px; line-height: 1.45;"></p>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script>
+    const YOUTUBE_VIDEO_ID = "uaT0FzBqRc8";
+
+    const videosRandom = [
+      {
+        archivo: "media/portada.mp4",
+        titulo: "NUESTROS MOMENTOS",
+        desc: "Hice este rincón solo para nosotros, para tener siempre a la mano mis recuerdos favoritos contigo. Gracias por cada risa y cada día juntos."
+      },
+      {
+        archivo: "media/VID_20260921_190342.mp4",
+        titulo: "21 DE SEPTIEMBRE",
+        desc: "Un video especial de septiembre que captura una etapa inolvidable de nuestra historia."
+      },
+      {
+        archivo: "media/lv_0_20260921201005.mp4",
+        titulo: "NOCHE DE SEPTIEMBRE",
+        desc: "Una edición especial de septiembre con toda la vibra de ese momento."
+      },
+      {
+        archivo: "media/VID-20260922-WA0004.mp4",
+        titulo: "22 SEPTIEMBRE • PARTE I",
+        desc: "Recuerdos del 22 de septiembre que siguen igual de vivos."
+      },
+      {
+        archivo: "media/VID-20260922-WA0032.mp4",
+        titulo: "22 SEPTIEMBRE • PARTE II",
+        desc: "Segunda parte de nuestros momentos del 22 de septiembre."
+      },
+      {
+        archivo: "media/VID_20261021_192308_784.mp4",
+        titulo: "RECUERDOS DE OCTUBRE",
+        desc: "Capturado el 21 de octubre, rodeado de las fotos de ese mes."
+      },
+      {
+        archivo: "media/Snapchat-748492257.mp4",
+        titulo: "SNAPCHAT ARCHIVE",
+        desc: "Un clip de Snapchat lleno de momentos espontáneos."
+      },
+      {
+        archivo: "media/VID-20261203-WA0065.mp4",
+        titulo: "3 DE DICIEMBRE",
+        desc: "Momentos recientes de diciembre guardados en nuestra colección."
+      },
+      {
+        archivo: "media/VID-20261209-WA0002.mp4",
+        titulo: "9 DE DICIEMBRE",
+        desc: "Lo más reciente de nuestra historia listo para reproducirse."
+      }
+    ];
+
+    const filaDestacadaItems = [
+      { tipo: "foto", titulo: "Foto 1", archivo: "media/foto1.jpg", desc: "Uno de nuestros primeros recuerdos juntos." },
+      { tipo: "foto", titulo: "Foto 2", archivo: "media/foto2.jpg", desc: "Un momento especial que quise guardar aquí." },
+      { tipo: "foto", titulo: "Picsart", archivo: "media/Picsart_26-09-28_16-46-55-191.jpg", desc: "Edición especial de nuestros recuerdos." },
+      { tipo: "video", titulo: "Video 21 Sep", archivo: "media/VID_20260921_190342.mp4", desc: "Video del 21 de septiembre." },
+      { tipo: "video", titulo: "Video 3 Dic", archivo: "media/VID-20261203-WA0065.mp4", desc: "Video del 3 de diciembre." },
+      { tipo: "foto", titulo: "4 Dic WA0016", archivo: "media/IMG-20261204-WA0016.jpeg", desc: "Recuerdo del 4 de diciembre." }
+    ];
+
+    const catalogo = [
+      {
+        categoria: "21 y 22 de Septiembre",
+        items: [
+          { tipo: "video", titulo: "VID 21 Sep", archivo: "media/VID_20260921_190342.mp4", desc: "Video del 21 de septiembre." },
+          { tipo: "video", titulo: "Edit 21 Sep", archivo: "media/lv_0_20260921201005.mp4", desc: "Video editado del 21 de septiembre." },
+          { tipo: "video", titulo: "22 Sep (1)", archivo: "media/VID-20260922-WA0004.mp4", desc: "Video del 22 de septiembre." },
+          { tipo: "video", titulo: "22 Sep (2)", archivo: "media/VID-20260922-WA0032.mp4", desc: "Segundo video del 22 de septiembre." }
+        ]
+      },
+      {
+        categoria: "27 de Septiembre",
+        items: [
+          { tipo: "foto", titulo: "27 Sep (1)", archivo: "media/IMG_20260927_173533_350.webp", desc: "Recuerdo del 27 de septiembre." },
+          { tipo: "foto", titulo: "27 Sep (2)", archivo: "media/IMG_20260927_174007_338.webp", desc: "Recuerdo del 27 de septiembre." },
+          { tipo: "foto", titulo: "27 Sep (3)", archivo: "media/IMG_20260927_174045_631.webp", desc: "Recuerdo del 27 de septiembre." }
+        ]
+      },
+      {
+        categoria: "Octubre (8, 13, 18, 21 y 25)",
+        items: [
+          { tipo: "video", titulo: "Video 21 Oct", archivo: "media/VID_20261021_192308_784.mp4", desc: "Video del 21 de octubre." },
+          { tipo: "foto", titulo: "8 Oct (1)", archivo: "media/IMG_20261008_181946_646.webp", desc: "Foto del 8 de octubre." },
+          { tipo: "foto", titulo: "8 Oct (2)", archivo: "media/IMG_20261008_182044_866.webp", desc: "Foto del 8 de octubre." },
+          { tipo: "foto", titulo: "8 Oct (3)", archivo: "media/IMG_20261008_182210_874.webp", desc: "Foto del 8 de octubre." },
+          { tipo: "foto", titulo: "13 Oct WA0016", archivo: "media/IMG-20261013-WA0016.jpg", desc: "Foto del 13 de octubre." },
+          { tipo: "foto", titulo: "13 Oct WA0019", archivo: "media/IMG-20261013-WA0019.jpg", desc: "Foto del 13 de octubre." },
+          { tipo: "foto", titulo: "18 Oct", archivo: "media/IMG_20261018_071458.jpg", desc: "Foto del 18 de octubre." },
+          { tipo: "foto", titulo: "21 Oct (1)", archivo: "media/IMG_20261021_191621_189.jpg", desc: "Foto del 21 de octubre." },
+          { tipo: "foto", titulo: "21 Oct (2)", archivo: "media/IMG_20261021_193211_868.jpg", desc: "Foto del 21 de octubre." },
+          { tipo: "foto", titulo: "21 Oct (3)", archivo: "media/IMG_20261021_193211_975.jpg", desc: "Foto del 21 de octubre." },
+          { tipo: "foto", titulo: "25 Oct WA0022", archivo: "media/IMG-20261025-WA0022.jpg", desc: "Foto del 25 de octubre." }
+        ]
+      },
+      {
+        categoria: "Noviembre (18 y 29)",
+        items: [
+          { tipo: "foto", titulo: "18 Nov (1)", archivo: "media/IMG_20261118_101903_897.webp", desc: "Foto del 18 de noviembre." },
+          { tipo: "foto", titulo: "18 Nov (2)", archivo: "media/IMG_20261118_102014_722.webp", desc: "Foto del 18 de noviembre." },
+          { tipo: "foto", titulo: "29 Nov (1)", archivo: "media/IMG_20261129_205718_937.webp", desc: "Foto del 29 de noviembre." }
+        ]
+      },
+      {
+        categoria: "Diciembre (3, 4, 5 y 9)",
+        items: [
+          { tipo: "video", titulo: "Video 3 Dic", archivo: "media/VID-20261203-WA0065.mp4", desc: "Video del 3 de diciembre." },
+          { tipo: "video", titulo: "Video 9 Dic", archivo: "media/VID-20261209-WA0002.mp4", desc: "Video del 9 de diciembre." },
+          { tipo: "foto", titulo: "3 Dic (1)", archivo: "media/IMG_20261203_183738_592.webp", desc: "Foto del 3 de diciembre." },
+          { tipo: "foto", titulo: "3 Dic WA0056", archivo: "media/IMG-20261203-WA0056.jpg", desc: "Foto del 3 de diciembre." },
+          { tipo: "foto", titulo: "3 Dic WA0079", archivo: "media/IMG-20261203-WA0079.jpg", desc: "Foto del 3 de diciembre." },
+          { tipo: "foto", titulo: "3 Dic WA0096", archivo: "media/IMG-20261203-WA0096.jpg", desc: "Foto del 3 de diciembre." },
+          { tipo: "foto", titulo: "4 Dic (1)", archivo: "media/IMG_20261204_143729.jpg", desc: "Foto del 4 de diciembre." },
+          { tipo: "foto", titulo: "4 Dic WA0016", archivo: "media/IMG-20261204-WA0016.jpeg", desc: "Foto del 4 de diciembre." },
+          { tipo: "foto", titulo: "5 Dic WA0023", archivo: "media/IMG-20261205-WA0023.jpg", desc: "Foto del 5 de diciembre." }
+        ]
+      },
+      {
+        categoria: "Colección Snapchat",
+        items: [
+          { tipo: "video", titulo: "Video Snapchat", archivo: "media/Snapchat-748492257.mp4", desc: "Video de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 1", archivo: "media/Snapchat-162867718.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 2", archivo: "media/Snapchat-553147360.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 3", archivo: "media/Snapchat-664170064.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 4", archivo: "media/Snapchat-739710287.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 5", archivo: "media/Snapchat-992641507.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 6", archivo: "media/Snapchat-1639908556.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 7", archivo: "media/Snapchat-1794961315.jpg", desc: "Recuerdo de Snapchat." },
+          { tipo: "foto", titulo: "Snapchat 8", archivo: "media/Snapchat-2013004789.jpg", desc: "Recuerdo de Snapchat." }
+        ]
+      }
+    ];
+
+    const heroSection = document.getElementById('top');
+    const heroVideo = document.getElementById('hero-video');
+    const heroAmbient = document.getElementById('hero-ambient');
+    const heroContent = document.getElementById('hero-content');
+    const heroTitleEl = document.getElementById('hero-title');
+    const heroDescEl = document.getElementById('hero-desc');
+    const particleCanvas = document.getElementById('hero-particles');
+    const particleCtx = particleCanvas ? particleCanvas.getContext('2d') : null;
+
+    /* MUESTREO DE COLOR DEL VIDEO / IMAGEN PARA PARTÍCULAS EN FORMA DE CORAZÓN */
+    const sampleCanvas = document.createElement('canvas');
+    sampleCanvas.width = 16;
+    sampleCanvas.height = 16;
+    const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+
+    let particleColor = { r: 229, g: 9, b: 20 };
+    let targetParticleColor = { r: 229, g: 9, b: 20 };
+    let particles = [];
+    let crossfadeTimeout = null;
+
+    function trazarCorazon(ctx, x, y, size, rotation = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) * 0.85, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) * 0.85, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.restore();
+    }
+
+    function inicializarParticulas() {
+      if (!particleCanvas || !particleCtx) return;
+      const resize = () => {
+        const rect = heroSection ? heroSection.getBoundingClientRect() : { width: window.innerWidth, height: window.innerHeight };
+        particleCanvas.width = Math.max(1, Math.floor(rect.width || window.innerWidth));
+        particleCanvas.height = Math.max(1, Math.floor(rect.height || window.innerHeight));
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = window.innerWidth < 768 ? 22 : 38;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * particleCanvas.width,
+        y: Math.random() * particleCanvas.height,
+        size: 7 + Math.random() * 9,
+        vx: -0.22 + Math.random() * 0.44,
+        vy: -0.35 - Math.random() * 0.42,
+        alpha: 0.22 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2,
+        tilt: -0.22 + Math.random() * 0.44
+      }));
+
+      function renderLoop() {
+        if (!particleCanvas || !particleCtx) return;
+        particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+        particleColor.r += (targetParticleColor.r - particleColor.r) * 0.04;
+        particleColor.g += (targetParticleColor.g - particleColor.g) * 0.04;
+        particleColor.b += (targetParticleColor.b - particleColor.b) * 0.04;
+
+        const cr = Math.round(particleColor.r);
+        const cg = Math.round(particleColor.g);
+        const cb = Math.round(particleColor.b);
+
+        for (const p of particles) {
+          p.phase += 0.015;
+          p.x += p.vx + Math.sin(p.phase) * 0.28;
+          p.y += p.vy;
+
+          if (p.y < -20) {
+            p.y = particleCanvas.height + 20;
+            p.x = Math.random() * particleCanvas.width;
+          }
+          if (p.x < -20) p.x = particleCanvas.width + 20;
+          if (p.x > particleCanvas.width + 20) p.x = -20;
+
+          const currentAlpha = p.alpha * (0.75 + 0.25 * Math.sin(p.phase * 1.4));
+          const rot = p.tilt + Math.sin(p.phase * 0.8) * 0.14;
+
+          trazarCorazon(particleCtx, p.x, p.y, p.size, rot);
+          particleCtx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${currentAlpha.toFixed(3)})`;
+          particleCtx.shadowColor = `rgba(${cr}, ${cg}, ${cb}, 0.65)`;
+          particleCtx.shadowBlur = 10;
+          particleCtx.fill();
+        }
+        particleCtx.shadowBlur = 0;
+        requestAnimationFrame(renderLoop);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    function actualizarColorDesdeFuenteMedia(sourceEl) {
+      if (!sampleCtx || !sourceEl) return;
+      try {
+        sampleCtx.drawImage(sourceEl, 0, 0, sampleCanvas.width, sampleCanvas.height);
+        const data = sampleCtx.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const brightness = (r + g + b) / 3;
+          if (brightness > 22 && brightness < 245) {
+            rSum += r;
+            gSum += g;
+            bSum += b;
+            count++;
+          }
+        }
+        if (count > 0) {
+          targetParticleColor = {
+            r: Math.min(255, Math.round((rSum / count) * 1.15 + 20)),
+            g: Math.min(255, Math.round((gSum / count) * 1.15 + 20)),
+            b: Math.min(255, Math.round((bSum / count) * 1.15 + 20))
+          };
+        }
+      } catch (e) {
+        // Mantiene el color actual si el navegador restringe el muestreo
+      }
+    }
+
+    function aplicarColorAcentoTemporal(hexOrRgb) {
+      if (!hexOrRgb) return;
+      if (hexOrRgb.startsWith('#')) {
+        const clean = hexOrRgb.replace('#', '');
+        if (clean.length === 6) {
+          targetParticleColor = {
+            r: parseInt(clean.slice(0, 2), 16),
+            g: parseInt(clean.slice(2, 4), 16),
+            b: parseInt(clean.slice(4, 6), 16)
+          };
+        }
+      }
+    }
+
+    /* TÍTULO LETRA POR LETRA */
+    function escribirTituloLetraPorLetra(texto) {
+      if (!heroTitleEl) return;
+      heroTitleEl.innerHTML = '';
+      const chars = Array.from(texto || '');
+      chars.forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'hero-char';
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        span.style.animationDelay = `${Math.min(idx * 28, 700)}ms`;
+        heroTitleEl.appendChild(span);
+      });
+    }
+
+    let ytPlayer = null;
+    let ytListo = false;
+    let solicitarReproduccionPendiente = false;
+    let musicaActiva = false;
+    let videoActualHero = videosRandom[0];
+
+    function observarSecciones() {
+      const sections = document.querySelectorAll('.section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(s => s.classList.add('visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05 });
+
+      sections.forEach(sec => observer.observe(sec));
+
+      setTimeout(() => {
+        sections.forEach(sec => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 120) {
+            sec.classList.add('visible');
+          }
+        });
+      }, 400);
+    }
+
+    function esOrigenHttpValido() {
+      return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    }
+
+    function setFallbackVisible(visible, mensaje) {
+      const fb = document.getElementById('yt-fallback');
+      const msgEl = document.getElementById('yt-fallback-msg');
+      if (msgEl && mensaje) msgEl.innerText = mensaje;
+      if (fb) fb.classList.toggle('visible', Boolean(visible));
+    }
+
+    function sincronizarEstadoUI(reproduciendo) {
+      musicaActiva = Boolean(reproduciendo);
+      const iconEl = document.getElementById('music-icon');
+      const textEl = document.getElementById('music-text');
+      const dotEl = document.getElementById('yt-status-dot');
+
+      if (iconEl) iconEl.innerText = musicaActiva ? '🔊' : '🔇';
+      if (textEl) textEl.innerText = musicaActiva ? 'Música: ON' : 'Música: OFF';
+      if (dotEl) dotEl.classList.toggle('playing', musicaActiva);
+      if (musicaActiva) {
+        setFallbackVisible(false);
+      }
+    }
+
+    function verificarEstadoRealYT() {
+      if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') {
+        sincronizarEstadoUI(false);
+        return;
+      }
+      const state = ytPlayer.getPlayerState();
+      const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : false;
+      const sonando = (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) && !muted;
+      sincronizarEstadoUI(sonando);
+    }
+
+    function construirPlayerVars(autoplayInicial) {
+      const vars = {
+        autoplay: autoplayInicial ? 1 : 0,
+        mute: 1,
+        controls: 1,
+        rel: 0,
+        modestbranding: 0,
+        playsinline: 1,
+        loop: 1,
+        playlist: YOUTUBE_VIDEO_ID
+      };
+      if (esOrigenHttpValido() && window.location.origin) {
+        vars.origin = window.location.origin;
+      }
+      return vars;
+    }
+
+    function crearJugadorSiHaceFalta(autoplayInicial) {
+      if (ytPlayer || !window.YT || !YT.Player) return;
+      try {
+        ytPlayer = new YT.Player('yt-player', {
+          videoId: YOUTUBE_VIDEO_ID,
+          playerVars: construirPlayerVars(autoplayInicial),
+          events: {
+            onReady: () => {
+              ytListo = true;
+              ytPlayer.setVolume(45);
+              if (!esOrigenHttpValido()) {
+                setFallbackVisible(true, 'Abre con servidor HTTP/HTTPS si YouTube muestra Error 153 o toca iniciar.');
+              }
+              if (solicitarReproduccionPendiente) {
+                ejecutarReproduccionConSonido();
+              } else if (autoplayInicial) {
+                ytPlayer.playVideo();
+                verificarEstadoRealYT();
+              } else {
+                verificarEstadoRealYT();
+              }
+            },
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.PLAYING) {
+                const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : true;
+                if (muted) {
+                  sincronizarEstadoUI(false);
+                  setFallbackVisible(true, 'Reproduciendo en silencio. Toca para activar sonido.');
+                } else {
+                  solicitarReproduccionPendiente = false;
+                  sincronizarEstadoUI(true);
+                }
+              } else if (
+                event.data === YT.PlayerState.PAUSED ||
+                event.data === YT.PlayerState.ENDED
+              ) {
+                sincronizarEstadoUI(false);
+              } else if (event.data === YT.PlayerState.BUFFERING) {
+                verificarEstadoRealYT();
+              }
+            },
+            onError: (event) => {
+              solicitarReproduccionPendiente = false;
+              sincronizarEstadoUI(false);
+              const code = event && typeof event.data !== 'undefined' ? event.data : '153';
+              setFallbackVisible(
+                true,
+                'Error ' + code + ' en YouTube (posible restricción de inserción o entorno local). Toca para reintentar.'
+              );
+            }
+          }
+        });
+      } catch (e) {
+        setFallbackVisible(true, 'No se pudo cargar el reproductor de YouTube.');
+      }
+    }
+
+    function ejecutarReproduccionConSonido() {
+      if (!ytListo || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(45);
+        ytPlayer.playVideo();
+      } catch (e) {
+        setFallbackVisible(true, 'El navegador bloqueó el audio. Toca para iniciar.');
+        return;
+      }
+
+      setTimeout(() => {
+        if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
+        const st = ytPlayer.getPlayerState();
+        const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : true;
+        if (st !== YT.PlayerState.PLAYING || muted) {
+          solicitarReproduccionPendiente = false;
+          sincronizarEstadoUI(false);
+          setFallbackVisible(true, 'El navegador bloqueó el audio. Toca para iniciar.');
+        } else {
+          solicitarReproduccionPendiente = false;
+          sincronizarEstadoUI(true);
+        }
+      }, 450);
+    }
+
+    function solicitarReproduccionConSonido() {
+      solicitarReproduccionPendiente = true;
+      crearJugadorSiHaceFalta(true);
+      if (ytListo && ytPlayer) {
+        ejecutarReproduccionConSonido();
+      } else {
+        setFallbackVisible(true, 'El navegador bloqueó el audio automático. Toca para iniciar.');
+      }
+    }
+
+    function pausarMusicaYT() {
+      solicitarReproduccionPendiente = false;
+      if (ytListo && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        ytPlayer.pauseVideo();
+      }
+      sincronizarEstadoUI(false);
+    }
+
+    function iniciarMusicaManual() {
+      if (!ytListo) {
+        crearJugadorSiHaceFalta(true);
+      }
+      solicitarReproduccionConSonido();
+    }
+
+    function onYouTubeIframeAPIReady() {
+      crearJugadorSiHaceFalta(solicitarReproduccionPendiente);
+    }
+
+    function toggleMinimizarYT() {
+      const dock = document.getElementById('yt-dock');
+      const btn = document.getElementById('yt-minimize-btn');
+      if (!dock || !btn) return;
+      const minimized = dock.classList.toggle('minimized');
+      btn.innerText = minimized ? 'Expandir' : 'Minimizar';
+    }
+
+    function reiniciarZoomLento(videoEl) {
+      if (!videoEl) return;
+      videoEl.style.animation = 'none';
+      void videoEl.offsetWidth;
+      videoEl.style.animation = '';
+    }
+
+    function reproducirVideoSeguro(videoEl, archivo, esPrincipal) {
+      if (!videoEl) return;
+      try {
+        videoEl.pause();
+        videoEl.muted = true;
+        videoEl.volume = 0;
+        videoEl.src = archivo;
+        videoEl.load();
+
+        const arrancar = () => {
+          videoEl.muted = true;
+          videoEl.volume = 0;
+          if (esPrincipal) reiniciarZoomLento(videoEl);
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(() => {
+              if (esPrincipal) actualizarColorDesdeFuenteMedia(videoEl);
+            }).catch(() => {});
+          }
+        };
+
+        videoEl.addEventListener('loadeddata', arrancar, { once: true });
+        videoEl.addEventListener('error', () => {
+          heroVideo.classList.remove('crossfade-out');
+          heroAmbient.classList.remove('crossfade-out');
+          if (heroContent) heroContent.classList.remove('crossfade-hidden');
+        }, { once: true });
+        arrancar();
+      } catch (e) {
+        heroVideo.classList.remove('crossfade-out');
+        heroAmbient.classList.remove('crossfade-out');
+        if (heroContent) heroContent.classList.remove('crossfade-hidden');
+      }
+    }
+
+    function reanudarVideosHero() {
+      const welcome = document.getElementById('welcome-screen');
+      const modal = document.getElementById('visor-modal');
+      const enPerfil = welcome && !welcome.classList.contains('hidden');
+      const modalAbierto = modal && modal.classList.contains('active');
+      if (enPerfil || modalAbierto) return;
+
+      [heroAmbient, heroVideo].forEach(videoEl => {
+        if (!videoEl) return;
+        videoEl.muted = true;
+        videoEl.volume = 0;
+        if (!videoEl.src) {
+          videoEl.src = videoActualHero.archivo;
+        }
+        if (videoEl.readyState < 2) {
+          videoEl.load();
+        }
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      });
+    }
+
+    function elegirVideoAleatorio(inmediato = false) {
+      const opciones = videosRandom.length > 1
+        ? videosRandom.filter(v => v.archivo !== videoActualHero.archivo)
+        : videosRandom;
+      const elegido = opciones[Math.floor(Math.random() * opciones.length)];
+      videoActualHero = elegido;
+
+      if (crossfadeTimeout) clearTimeout(crossfadeTimeout);
+
+      const aplicarContenido = () => {
+        if (heroDescEl) heroDescEl.innerText = elegido.desc;
+        escribirTituloLetraPorLetra(elegido.titulo);
+
+        reproducirVideoSeguro(heroAmbient, elegido.archivo, false);
+        reproducirVideoSeguro(heroVideo, elegido.archivo, true);
+
+        heroVideo.classList.remove('crossfade-out');
+        heroAmbient.classList.remove('crossfade-out');
+        if (heroContent) heroContent.classList.remove('crossfade-hidden');
+      };
+
+      if (inmediato) {
+        aplicarContenido();
+        return;
+      }
+
+      heroVideo.classList.add('crossfade-out');
+      heroAmbient.classList.add('crossfade-out');
+      if (heroContent) heroContent.classList.add('crossfade-hidden');
+
+      crossfadeTimeout = setTimeout(aplicarContenido, 220);
+    }
+
+    function entrarPresentacion() {
+      const welcome = document.getElementById('welcome-screen');
+      if (welcome) welcome.classList.add('hidden');
+
+      elegirVideoAleatorio(true);
+      if (window.YT && YT.Player) {
+        solicitarReproduccionConSonido();
+      }
+    }
+
+    function volverAPerfil() {
+      const welcome = document.getElementById('welcome-screen');
+      if (welcome) welcome.classList.remove('hidden');
+      if (heroVideo) heroVideo.pause();
+      if (heroAmbient) heroAmbient.pause();
+    }
+
+    function toggleMusica() {
+      if (!ytListo || !ytPlayer || typeof ytPlayer.getPlayerState !== 'function') {
+        solicitarReproduccionConSonido();
+        return;
+      }
+      const state = ytPlayer.getPlayerState();
+      const muted = typeof ytPlayer.isMuted === 'function' ? ytPlayer.isMuted() : false;
+      if (state === YT.PlayerState.PLAYING && !muted) {
+        pausarMusicaYT();
+      } else {
+        solicitarReproduccionConSonido();
+      }
+    }
+
+    function crearTarjeta(item) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.onclick = () => abrirModal(item.tipo, item.archivo, item.titulo, item.desc);
+
+      card.addEventListener('mouseenter', () => {
+        const mediaEl = card.querySelector('img, video');
+        if (mediaEl && mediaEl.tagName === 'IMG' && mediaEl.complete) {
+          actualizarColorDesdeFuenteMedia(mediaEl);
+        } else if (mediaEl && mediaEl.tagName === 'VIDEO' && mediaEl.readyState >= 2) {
+          actualizarColorDesdeFuenteMedia(mediaEl);
+        } else {
+          aplicarColorAcentoTemporal('#E50914');
+        }
+      });
+
+      const mediaTag = item.tipo === 'video'
+        ? `<video src="${item.archivo}#t=0.5" preload="metadata" muted playsinline></video><span class="badge">VIDEO</span>`
+        : `<img src="${item.archivo}" alt="${item.titulo}" loading="lazy">`;
+
+      card.innerHTML = `
+        ${mediaTag}
+        <div class="card-info">
+          <div class="card-title">${item.titulo}</div>
+        </div>
+      `;
+      return card;
+    }
+
+    const filaDestacada = document.getElementById('fila-destacada');
+    filaDestacadaItems.forEach(item => filaDestacada.appendChild(crearTarjeta(item)));
+
+    const contenedor = document.getElementById('contenedor-filas');
+    catalogo.forEach((seccion, index) => {
+      const secEl = document.createElement('section');
+      secEl.className = 'section';
+      secEl.id = `sec-${index}`;
+      secEl.innerHTML = `<h2 class="section-title">${seccion.categoria}</h2>`;
+
+      const rowEl = document.createElement('div');
+      rowEl.className = 'row';
+      seccion.items.forEach(item => rowEl.appendChild(crearTarjeta(item)));
+
+      secEl.appendChild(rowEl);
+      contenedor.appendChild(secEl);
+    });
+
+    observarSecciones();
+    inicializarParticulas();
+    escribirTituloLetraPorLetra(videoActualHero.titulo);
+
+    setInterval(() => {
+      if (heroVideo && !heroVideo.paused && heroVideo.readyState >= 2) {
+        actualizarColorDesdeFuenteMedia(heroVideo);
+      }
+    }, 1800);
+
+    document.getElementById('profile-card').addEventListener('click', (e) => {
+      e.preventDefault();
+      entrarPresentacion();
+    });
+
+    document.getElementById('btn-cambiar-perfil').addEventListener('click', volverAPerfil);
+
+    document.getElementById('btn-play-hero').addEventListener('click', () => {
+      abrirModal('video', videoActualHero.archivo, videoActualHero.titulo, videoActualHero.desc);
+    });
+
+    document.getElementById('btn-info-hero').addEventListener('click', () => {
+      abrirModal('info', videoActualHero.archivo, videoActualHero.titulo, videoActualHero.desc);
+    });
+
+    document.getElementById('btn-random-hero').addEventListener('click', () => elegirVideoAleatorio(false));
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        reanudarVideosHero();
+        verificarEstadoRealYT();
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      reanudarVideosHero();
+      verificarEstadoRealYT();
+    });
+
+    function abrirModal(tipo, archivo, titulo, desc) {
+      const modal = document.getElementById('visor-modal');
+      const contenido = document.getElementById('modal-contenido');
+      document.getElementById('modal-titulo').innerText = titulo;
+      document.getElementById('modal-desc').innerText = desc;
+
+      if (tipo === 'video') {
+        // La música de YouTube continúa sonando y el video va sin audio
+        contenido.innerHTML = `<video class="modal-media" src="${archivo}" controls autoplay muted playsinline></video>`;
+        const modalVid = contenido.querySelector('video');
+        if (modalVid) {
+          modalVid.muted = true;
+          modalVid.volume = 0;
+        }
+      } else if (tipo === 'info') {
+        contenido.innerHTML = `<video class="modal-media" src="${archivo}" autoplay muted loop playsinline></video>`;
+        const modalVid = contenido.querySelector('video');
+        if (modalVid) {
+          modalVid.muted = true;
+          modalVid.volume = 0;
+        }
+      } else {
+        contenido.innerHTML = `<img class="modal-media" src="${archivo}" alt="${titulo}">`;
+      }
+      modal.classList.add('active');
+    }
+
+    function cerrarModal(e, forzar = false) {
+      if (forzar || (e && e.target && e.target.id === 'visor-modal')) {
+        const modal = document.getElementById('visor-modal');
+        modal.classList.remove('active');
+        document.getElementById('modal-contenido').innerHTML = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') cerrarModal(null, true);
+    });
+  </script>
+</body>
+</html>
